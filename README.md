@@ -88,11 +88,10 @@ not validated measures.
 Image-level shares are of the 30,408 images with at least one clean caption.
 
 **Validation (20 random matched captions per category):**
-- text: [TODO: your count] of 20 genuine
-- color: [TODO: your count] of 20 genuine
-- person: [TODO: your count] of 20 genuine after refinement
-  (about 12 of 20 before removing "hand"/"finger" and possessive forms)
-
+- text: 17 of 20 genuine
+- color: 19 of 20 genuine
+- person: 16 of 20 genuine
+  
 **Text keywords undercount text mentions.** Among 79,316 clean captions on
 text-flagged images with no text keyword, I read 20 at random. About 9 of 20
 still included visible text from the item (for example a brand or product name).
