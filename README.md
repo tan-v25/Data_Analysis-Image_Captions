@@ -131,7 +131,7 @@ only on manual labeling of sampled images. [TODO: results]
 ### Label definitions (fixed before labeling)
 | Column | Values | Rule |
 |---|---|---|
-| `usable` | 2 / 1 / 0 | 2 = I can tell what the main object is; 1 = partly; 0 = I cannot tell |
+| `usable` | 2 / 1 / 0 |  2: I can tell what the main object is, including what it specifically is. 1: I can tell the general kind of object, but not what it specifically is. 0: I cannot tell what the main object is.|
 | `text_visible` | 1 / 0 | Any readable text is visible to me in the image, including brand names, product names, numbers, and words on screens |
 | `text_mentioned_n` | 0-5 | Number of the 5 captions that include actual text from the image (blank if `text_visible` = 0) |
 | `hazard_present` | 1 / 0 | A real, physical hazard from the list below is in the scene |
