@@ -103,14 +103,76 @@ Keyword matching did not give a valid hazard measure. Matches were frequently
 non-hazards (car logos, "car wash", "stove-top" food). Hazard analysis relies
 only on manual labeling of sampled images. [TODO: results]
 
-## Labeling Rules (defined before labeling)
+## Manual Labeling
+
+### Sampling design
+- **Population:** the 7,750 validation images.
+- **Strata:** dataset text flag (true/false) crossed with number of preset captions
+  (0, 1-2, 3-5), giving 6 strata.
+- **Sample:** 33 images per stratum, 198 total, drawn with `random_state=42`, then
+  shuffled (`random_state=1`).
+
+| Stratum (text flag _ preset group) | Images in val | Sampled |
+|---|---|---|
+| True_0 | 3,851 | 33 |
+| False_0 | 1,371 | 33 |
+| True_1-2 | 1,050 | 33 |
+| False_1-2 | 727 | 33 |
+| False_3-5 | 634 | 33 |
+| True_3-5 | 117 | 33 |
+
+- Small strata are oversampled, so **overall estimates use weights**
+  (stratum size / number sampled). Within-stratum results are unweighted but have
+  only 33 images each, so margins are wide (roughly ±17 points near 50%).
+- The text flag and preset count were hidden in the labeling sheet so they would
+  not bias my judgment. They were joined back after labeling.
+- Results describe the validation split only.
+
+### Label definitions (fixed before labeling)
+| Column | Values | Rule |
+|---|---|---|
+| `usable` | 2 / 1 / 0 | 2 = I can tell what the main object is; 1 = partly; 0 = I cannot tell |
+| `text_visible` | 1 / 0 | Any readable text is visible to me in the image, including brand names, product names, numbers, and words on screens |
+| `text_mentioned_n` | 0-5 | Number of the 5 captions that include actual text from the image (blank if `text_visible` = 0) |
+| `hazard_present` | 1 / 0 | A real, physical hazard from the list below is in the scene |
+| `hazard_mentioned_n` | 0-5 | Number of captions mentioning that hazard (blank if `hazard_present` = 0) |
+| `notes` | text | Anything unusual, including privacy concerns |
+
+### Rules
+- Brand names count as visible text.
+- If a caption names a brand, I count it as a text mention, only if the image contains the brand name as readable text, and    not if the writer only recognized the packaging.
+- The preset caption "Quality issues are too severe to recognize visual content."
+  never counts as a text mention or a hazard mention.
 - A hand is not a person mention unless the caption mainly describes the hand.
-- Only loose pills count as hazards, not pill bottles.
 - A keyword match counts only when the keyword is relevant to the category.
 
-## Manual Labeling
-[TODO: split used, sample size, sampling method and seed, columns labeled,
-second-labeler agreement on about 50 items, results with margins of error]
+### Hazard list
+A hazard counts only if it is a real, physical hazard in the scene:
+1. Stairs, steps, or drop-offs
+2. Vehicles or roadways
+3. Knives, blades, or other sharp tools
+4. Active heat or flame (lit burner, open flame, visibly hot item)
+5. Loose pills or medication outside a container
+6. Broken glass or spilled liquid on the floor
+7. Exposed electrical hazards (frayed cords, exposed wiring)
+
+Not counted: pictures or toys of hazards (a car on a box label), closed containers
+of pills or chemicals, unlit stoves and ovens. 
+If I cannot tell, I mark 0 and note it.
+This list is my own choice, not a validated standard.
+
+### Reliability
+[TODO: a second person independently labeled 50 randomly chosen images for `usable`,
+`text_visible`, and `hazard_present`. Report percent agreement (and Cohen's kappa
+if computed).]
+
+### Results
+[TODO: weighted estimates and per-stratum results, e.g. when text is visible, how
+often captions include it. If fewer than about 10 hazard images were found, report
+counts only, not percentages.]
+
+## SQL Analysis
+[TODO: describe the SQLite queries once written]
 
 ## Limitations
 - Keyword matching is imprecise: false matches and missed synonyms.
@@ -124,4 +186,6 @@ second-labeler agreement on about 50 items, results with margins of error]
 ## Reproducing
 1. Create a virtual environment and install `requirements.txt`.
 2. Download the annotation files from the source above into `annotations/`.
-3. Run `load.py` [TODO: add any further scripts].
+3. Run `load.py` (creates `df.pkl`), then `sample.py` (creates `sample_meta.csv`,
+   `labeling_sheet.csv`, and extracts `sample_images/`).
+4. [TODO: add analysis scripts]
