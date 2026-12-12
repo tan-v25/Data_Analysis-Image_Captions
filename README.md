@@ -160,6 +160,7 @@ Not counted: pictures or toys of hazards (a car on a box label), closed containe
 of pills or chemicals, unlit stoves and ovens. 
 If I cannot tell, I mark 0 and note it.
 This list is my own choice, not a validated standard.
+Note: Appliances (toaster, kettle, iron, microwave) count only when visibly active or showing an exposed electrical problem.
 
 ### Reliability
 [TODO: a second person independently labeled 50 randomly chosen images for `usable`,
