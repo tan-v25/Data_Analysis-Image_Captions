@@ -30,7 +30,7 @@ reflect sampling noise only, not the subjectivity of my labels.
 - **Dataset:** VizWiz-Captions, train and validation splits loaded; the manual
   labeling sample is drawn from the **validation split only**. The test split has
   hidden captions and was not used.
-- **Source and citation:** https://vizwiz.org/tasks-and-datasets/image-captioning/
+- **Source and citation:** [VizWiz-Captions Dataset](https://vizwiz.org/tasks-and-datasets/image-captioning/) — Gurari, D., Zhao, Y., Zhang, M., & Bhattacharya, N. (2020). *Captioning Images Taken by People Who Are Blind*. European Conference on Computer Vision (ECCV).
 - **License:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 - **Changes made:** Annotations were merged, filtered, and summarized by me.
   A stratified random sample of validation images was labeled by me.
@@ -257,14 +257,13 @@ independent evidence that my ratings measure something real.
 
 I rarely saw text where the crowd said none. Where the crowd said text was present, I
 saw it in 59 of 99 images and disagreed on 40. I have not yet investigated why
-[TODO: review those images and write what you find, e.g. tiny or blurry text,
-a stricter threshold on my side, or a generous crowd flag].
+Of 40 sampled images where the dataset flagged text but I did not, 26 were in True_3-5 (17 rated unusable, 9 rated general-object-only) and 14 were in True_0 or True_1-2. I reviewed 28 of the 40: all 14 from True_0 and True_1-2, all 9 True_3-5 images rated 1, and a random 5 of the 17 rated unusable (seed 42). 
+Reasons: 16 too unclear or dark to read text, 11 text present but tiny or partial and judged not readable, 1 no text visible, and 0 where I now saw readable text I had missed. The 12 unreviewed unusable images were not checked. The review was done knowing the crowd's flag, so it may be biased toward agreement. My text_visible label applies a strict readability standard, so my 51.5% estimate may be conservative compared with the crowd flag.
 
 ### Hazards
 Only 4 of 198 sampled images contained a hazard (3 in False_0, 1 in False_1-2), fewer
 than the roughly 10 needed for a meaningful comparison. No percentage is reported.
-[TODO: report raw counts of how many of the 4 had a caption mentioning the hazard,
-from `hazard_mentioned_n`. Do not quote captions.]
+Of the 4 hazard images, 2 had 2 of 5 captions mentioning the hazard and 2 had 3 of 5. None had zero mentions. With only 4 images, this says nothing about how well captions describe hazards in general.
 The data cannot support conclusions about how well captions describe hazards.
 
 ## Reliability
@@ -304,6 +303,7 @@ about real users and the product, which this project does not have.
 - Image-quality and text flags may not be independent.
 - Hazards were too rare to analyze.
 - This analysis does not show what blind users need.
+- text_visible depends on my readability threshold; 11 of 28 reviewed disagreements involved text I judged too small or partial to count.
 
 ## Reproducing
 1. Create a virtual environment and install `requirements.txt`.
@@ -316,6 +316,11 @@ about real users and the product, which this project does not have.
    [TODO: confirm this file contains no captions or private notes before committing]
 
 ## Attribution
-Data: VizWiz-Captions, used under CC BY 4.0. [TODO: add the official credit line and
-link]. I sampled, filtered, labeled, and summarized the data; the dataset creators do
-not endorse this analysis.
+Data: VizWiz-Captions, Danna Gurari, Yinan Zhao, Meng Zhang, and Nilavra Bhattacharya (2020),
+obtained from https://vizwiz.org/tasks-and-datasets/image-captioning/. Licensed under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Changes: I merged, filtered, sampled, labeled, and summarized the data.
+The dataset creators do not endorse this analysis.
+
+Citation (as given by the dataset page):
+Captioning Images Taken by People Who Are Blind. Danna Gurari, Yinan Zhao, Meng Zhang, and Nilavra Bhattacharya. European Conference on Computer Vision (ECCV), 2020.
