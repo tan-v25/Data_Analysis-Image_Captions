@@ -15,3 +15,14 @@ __pycache__/
 
 sample_images/
 val.zip
+
+df.pkl
+project.db
+val.zip
+sample_images/
+__MACOSX/
+labeling_sheet.csv
+sample_meta.csv
+text_disagreements.csv
+.DS_Store
+labels_merged.csv
