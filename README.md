@@ -162,7 +162,7 @@ labeling rule. No keyword hazard figure is reported.
 | `text_mentioned_n` | 0-5 | Number of the 5 captions that include actual text from the image (blank if `text_visible` = 0) |
 | `hazard_present` | 1 / 0 | A real, physical hazard from the list below is in the scene |
 | `hazard_mentioned_n` | 0-5 | Number of captions mentioning that hazard (blank if `hazard_present` = 0) |
-| `notes` | text | Anything unusual, including privacy concerns |
+| `notes` (not published) | text | Anything unusual, including privacy concerns |
 
 ### Rules
 - Brand names count as visible text.
@@ -312,8 +312,7 @@ about real users and the product, which this project does not have.
    [TODO: file name], `sample.py` (creates `sample_meta.csv`, `labeling_sheet.csv`,
    and extracts `sample_images/`), then label the images yourself, then `labels.py`,
    `analysis.py`, `intervals.py`, and `charts.py`.
-4. Labels are provided as `labels_merged.csv` (image IDs and labels only, no captions).
-   [TODO: confirm this file contains no captions or private notes before committing]
+4. Labels are provided as `labels_public.csv` (image IDs and labels only, no notes and no captions).
 
 ## Attribution
 Data: VizWiz-Captions, Danna Gurari, Yinan Zhao, Meng Zhang, and Nilavra Bhattacharya (2020),
