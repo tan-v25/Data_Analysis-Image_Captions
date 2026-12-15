@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Dataset files (don't republish; see dataset license and privacy notes)
+annotations/
+VizWiz_dataset/
+*.zip
+
+# macOS junk
+._*
+
+# Python caches
+__pycache__/
+.ipynb_checkpoints/
+
+sample_images/
+val.zip
