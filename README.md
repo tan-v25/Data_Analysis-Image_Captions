@@ -267,13 +267,7 @@ Of the 4 hazard images, 2 had 2 of 5 captions mentioning the hazard and 2 had 3 
 The data cannot support conclusions about how well captions describe hazards.
 
 ## Reliability
-[TODO: a second person independently labeled N randomly chosen images for `usable`,
-`text_visible`, and `hazard_present`, using only my written definitions. Report raw
-agreement counts (and Cohen's kappa if computed). If this is not done, replace this
-section with: "Labels were made by one person and have no independent reliability
-check," and optionally report a self-consistency re-label of about 20 images.]
-The dataset-based cross-checks above (my `usable` rating vs. preset counts, my text
-label vs. the dataset flag) are supporting evidence but do not replace a second labeler.
+A second person independently labeled 20 images (3 per stratum plus 2 extra, random seed 7) for usable, text_visible, and hazard_present only, using my written definitions. We agreed on 13 of 20 for usable (Cohen's kappa 0.43), 18 of 20 for text_visible (kappa 0.80), and 19 of 20 for hazard_present. All 7 usable disagreements were one level apart, with the boundaries between levels 0 and 1 and between 1 and 2 least consistent. In both text_visible disagreements the second labeler saw text that I did not, consistent with my stricter readability threshold. The second labeler marked a hazard in one image where I marked none. With only 20 images this is a rough check, and kappa values are imprecise. Caption-mention counts were labeled by me alone and have no reliability check.
 
 ## SQL Analysis
 Labels and sampling metadata were loaded into SQLite (`project.db`) and queried with
@@ -290,7 +284,7 @@ about real users and the product, which this project does not have.
 ## Limitations
 - Labels are one person's judgment and are subjective. Confidence intervals do not
   include this uncertainty.
-- [TODO: update once the second-labeler check is done]
+- usable agreement with a second labeler was moderate (13 of 20), so the 8% unusable estimate is sensitive to labeler judgment.
 - The sample is from the validation split only and uses unequal sampling rates, so
   val-wide results depend on weights.
 - Bootstrap intervals ignore the finite-population correction (slightly wide), and the
@@ -308,9 +302,8 @@ about real users and the product, which this project does not have.
 ## Reproducing
 1. Create a virtual environment and install `requirements.txt`.
 2. Download the annotation files and `val.zip` from the source above.
-3. Run in order: `load.py` (creates `df.pkl`), the keyword analysis script
-   [TODO: file name], `sample.py` (creates `sample_meta.csv`, `labeling_sheet.csv`,
-   and extracts `sample_images/`), then label the images yourself, then `labels.py`,
+3. Run in order: `load.py` (creates `df.pkl`), `sample.py` (creates `sample_meta.csv`, `labeling_sheet.csv`,
+   and extracts `sample_images/`), then label the images yourself, then `label.py`,
    `analysis.py`, `intervals.py`, and `charts.py`.
 4. Labels are provided as `labels_public.csv` (image IDs and labels only, no notes and no captions).
 
